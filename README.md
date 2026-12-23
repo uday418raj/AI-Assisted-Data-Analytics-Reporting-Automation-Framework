@@ -5,7 +5,7 @@ A reusable, AI-assisted data analysis workflow combining a prompt framework with
 ## Repository structure
 
 ```text
-AI-Assisted Data Analytics \& Reporting Automation Framework/
+AI-Assisted Data Analytics & Reporting Automation Framework/
 ├── prompts/
 │   ├── complete data analysis prompt.docx
 │   └── complete data analysis prompt.pdf
