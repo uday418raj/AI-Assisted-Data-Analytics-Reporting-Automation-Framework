@@ -1,0 +1,25 @@
+# Data files and generated outputs
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.db
+*.sqlite
+*.pbix
+*.zip
+
+# Secrets and local configuration
+.env
+*.pem
+*.key
+config.local.*
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
