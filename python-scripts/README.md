@@ -7,7 +7,7 @@ This folder contains notebook-based utilities for the data analysis workflow.
 | `01_basic_data_cleaning_and_initial_eda_summary.ipynb` | Initial cleaning and EDA summary for CSV/Excel inputs |
 | `02_convert_transformed_excel_to_csv.ipynb` | Convert workbook worksheets into separate CSV files |
 | `03_final_eda_data_profiling.ipynb` | Final data-quality validation and EDA profiling |
-| `04_mysql_data_preparation.ipynb` | Prepare datasets and data types for MySQL |
+| `04_mysql_data_preparation.ipynb` | Prepare relationship and data types for MySQL |
 | `05_sql_analysis_and_result_reporting.ipynb` | Run SQL analysis and produce result reports |
 | `06_power_bulk_dax_measure.ipynb` | Bulk DAX measure automation |
 | `07_final_powerBI_dashboard_generator.ipynb` | Generate a Power BI dashboard project from design inputs |
