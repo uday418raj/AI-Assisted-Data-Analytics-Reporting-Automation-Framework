@@ -128,4 +128,4 @@ No license is currently specified. Unless a license is added, others do not auto
 
 ## Author
 
-Add your name, GitHub profile, and contact/portfolio links here.
+Uday Raj
