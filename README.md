@@ -1,73 +1,100 @@
-# AI-Assisted Data Analytics \& Reporting Automation Framework
-
-A reusable, AI-assisted data analysis workflow combining a prompt framework with Python/Jupyter automation for data preparation, profiling, MySQL analysis, Power BI modelling and dashboard generation.
-
-## Repository structure
-
+End-to-End Data Analysis Toolkit
+An AI-assisted, Python-driven workflow for taking a data project from raw files through data preparation, MySQL analysis, Power BI dashboard generation, and final documentation.
+This repository contains two connected components:
+Prompt – a structured prompt series that guides the analysis workflow, defines inputs and outputs, and applies consistent data-governance rules.
+Python Scripts – reusable automation scripts for data cleaning, EDA, MySQL preparation and analysis, Power BI automation, and supporting utilities.
+The prompt and scripts are maintained in one repository because they support the same end-to-end workflow. The prompt defines the analytical process; the scripts automate selected technical tasks within that process.
+Repository structure
 ```text
-AI-Assisted Data Analytics & Reporting Automation Framework/
-├── prompts/
-│   ├── complete data analysis prompt.docx
-│   └── complete data analysis prompt.pdf
-├── python-scripts/
-│   ├── 01\_basic\_data\_cleaning\_and\_initial\_eda\_summary.ipynb
-│   ├── 02\_convert\_transformed\_excel\_to\_csv.ipynb
-│   ├── 03\_final\_eda\_data\_profiling.ipynb
-│   ├── 04\_mysql\_data\_preparation.ipynb
-│   ├── 05\_sql\_analysis\_and\_result\_reporting.ipynb
-│   ├── 06\_power\_bulk\_dax\_measure.ipynb
-│   ├── 07\_final\_powerBI\_dashboard\_generator.ipynb
-│   ├── 08\_md\_to\_pdf\_converter.ipynb
-│   ├── Large CSV Splitter.ipynb
-│   ├── mysql\_csv\_uploader.ipynb
-│   └── python\_cleaning.ipynb
+End-to-End-Data-Analysis-Toolkit/
+│
 ├── README.md
-└── .gitignore
+│
+├── prompt/
+│   ├── README.md
+│   ├── Complete Data Analysis Prompt.docx
+│   └── Complete Data Analysis Prompt.pdf
+│
+├── python script/
+│   ├── README.md
+│   ├── 01_basic_data_cleaning_and_initial_eda_summary.py
+│   ├── 02_convert_transformed_excel_to_csv.py
+│   ├── 03_final_eda_data_profiling.py
+│   ├── 04_mysql_data_preparation.py
+│   ├── 05_sql_analysis_and_result_reporting.py
+│   ├── 06_power_bulk_dax_measure.py
+│   ├── 07_final_powerBI_dashboard_generator.py
+│   ├── 08_md_to_pdf_converter.py
+│   ├── 09_large_csv_splitter.py
+│   ├── 10_mysql_csv_uploader.py
+│   └── README_Purpose_Inputs_Outputs_Usage.md
+│
+└── project_structure/
+    ├── 01_data/
+    │   ├── raw/
+    │   ├── cleaned/
+    │   ├── transformed/
+    │   └── power_query_transformation.xlsx
+    ├── 02_python/
+    ├── 03_mysql/
+    ├── 04_power_bi/
+    │   ├── dashboard.pbix
+    │   └── project/
+    ├── 05_excel/
+    │   ├── charts/
+    │   ├── logs/
+    │   └── reports/
+    ├── 06_presentation/
+    └── 07_documentation/
 ```
-
-## Workflow overview
-
-1. **Prompt framework:** use the project context block and the Step 0–8 prompts in sequence. The framework defines required inputs, outputs, IDs, validation rules and hand-offs between stages.
-2. **Initial cleaning and EDA:** inspect raw CSV/Excel data, standardize headers and create an initial quality/EDA summary.
-3. **Excel-to-CSV conversion:** export workbook sheets as individual CSV files.
-4. **Final EDA and profiling:** validate prepared data and generate profiling outputs.
-5. **MySQL preparation and loading:** prepare table structures/data types and load CSV data in batches.
-6. **SQL analysis:** execute approved SQL analysis and report query results.
-7. **Power BI automation:** generate/bulk insert DAX measures and build a dashboard project from the supplied design inputs.
-8. **Utilities:** split large CSVs and convert Markdown reports to PDF.
-
-See the README files inside `prompts/` and `python-scripts/` for details.
-
-## Requirements
-
-* Python 3.10+ (check individual notebooks for library/API compatibility)
-* Jupyter Notebook or JupyterLab
-* Common libraries used across notebooks may include `pandas`, `numpy`, `openpyxl`, `mysql-connector-python`, `markdown` and other notebook-specific dependencies.
-* MySQL 8.0+ for database workflows.
-* Power BI Desktop for Power BI/PBIP workflows. Some automation steps may require additional local Power BI/.NET components.
-
-Install only the dependencies required by the notebook you intend to run. The notebooks do not share one guaranteed, tested environment.
-
-## Before running
-
-* Open each notebook and update its input/output folder paths for your machine.
-* The current notebooks contain example paths such as `D:/Projects/quick\_commerce` and `D:/Projects/zara`; these are not portable paths.
-* Confirm database name, table names, data types and connection settings before loading data.
-* Run on a copy of your data first. Keep raw data unchanged.
-* Do not commit datasets, database passwords, API keys, personal information, or generated files containing confidential records.
-
-## Important limitations
-
-* This repository contains Jupyter notebooks (`.ipynb`), not a packaged Python application or a tested pip-installable library.
-* The notebooks are provided as a toolkit/reference workflow. They have not been represented as fully tested end-to-end on every dataset or machine.
-* `python\_cleaning.ipynb` currently contains project-specific customer/transaction file paths and should be adapted before reuse.
-* Prompt-generated analysis must be validated against actual data and query results. Never treat an AI-generated query or insight as verified until executed and checked.
-
-## Suggested use
-
-Start with the prompt framework to define the project context and required outputs. Then use the relevant notebooks for data preparation and automation. You do not need to run every notebook for every project.
-
-## License
-
-No license has been added. Unless you add a license, others do not automatically receive permission to reuse, modify or distribute this repository.
-
+> `project_structure/` is a sample project workspace layout. The folders are intended to hold project-specific inputs and outputs. Do not upload confidential, licensed, or oversized raw/clean datasets to a public repository.
+Workflow overview
+Prompt workflow
+The prompt document defines a sequence of analytical stages, including data readiness, business questions, SQL query engineering, insight development, Power BI semantic modelling and DAX, dashboard design, storytelling, presentation, and project handover. Follow the exact step sequence and required-input instructions in the prompt document.
+The prompt uses a project context block so project-specific details can be changed without rewriting the full prompt series. It also establishes rules for using supplied data, validating relationships, documenting assumptions, and not claiming that queries or results were verified unless execution evidence is available.
+Python automation workflow
+Script	Purpose
+`01_basic_data_cleaning_and_initial_eda_summary.py`	Basic file cleaning, initial profiling, data-quality report, and change/rule logs.
+`02_convert_transformed_excel_to_csv.py`	Exports each worksheet in an Excel workbook as a separate CSV.
+`03_final_eda_data_profiling.py`	Final EDA, quality validation, distributions, charts, and candidate key/relationship evidence.
+`04_mysql_data_preparation.py`	Prepares MySQL data types, schema/load SQL, key and relationship checks, and load-mode instructions.
+`05_sql_analysis_and_result_reporting.py`	Executes permitted read-only SQL analysis and exports query results and execution logs.
+`06_power_bulk_dax_measure.py`	Imports DAX measures into a copied PBIP project.
+`07_final_powerBI_dashboard_generator.py`	Generates a Power BI report layout from a dashboard design JSON and approved field mappings.
+`08_md_to_pdf_converter.py`	Converts Markdown files to PDF using a browser-based print workflow.
+`09_large_csv_splitter.py`	Splits large CSV files in chunks to limit memory usage.
+`10_mysql_csv_uploader.py`	Appends CSV rows to an existing MySQL table in batches.
+Recommended core sequence: 01 → 02 (when Excel-to-CSV conversion is needed) → 03 → 04 → 05 → 06 → 07. Scripts 08–10 are supporting utilities and can be used when required. Check the individual script documentation for prerequisites and exact inputs/outputs.
+Requirements
+Requirements vary by script. Common packages include:
+Python 3
+`pandas`
+`numpy`
+`openpyxl`
+`matplotlib`
+`mysql-connector-python`
+`markdown`
+Some workflows also require MySQL 8.0, Power BI Desktop/PBIP files, a supported browser such as Microsoft Edge or Google Chrome, and Windows-specific file-dialog or Power BI project support. Install only the dependencies required by the script you intend to run.
+Getting started
+Clone or download this repository.
+Read `prompt/README.md` to understand the prompt workflow.
+Read `python script/README.md` before running any automation script.
+Copy the `project_structure/` layout for a new project, or create an equivalent workspace.
+Update the `EDIT:` configuration paths and project-specific settings inside the relevant scripts.
+Install the required dependencies and confirm that the required services/files are available.
+Test with a small, non-production sample before processing full datasets.
+Important limitations and safe use
+The scripts are configurable tools, not a zero-configuration application. Review paths, database settings, file formats, and dependencies before running.
+Candidate primary keys and relationships generated during profiling are evidence for review, not automatically approved database constraints.
+SQL execution is intended for read-only analysis in Script 05. Review every query and database permission before use.
+Script 10 appends rows to an existing table. It does not automatically deduplicate rows or perform an upsert.
+Power BI automation depends on compatible PBIP/PBIR project structures and correctly approved field mappings.
+Syntax validation alone does not guarantee successful execution in every local environment.
+Data and credentials
+Do not commit database passwords, API keys, private connection strings, customer information, or confidential business data. Use environment variables or secure runtime prompts for credentials. Keep large datasets outside GitHub when they exceed repository limits or should not be public; publish a small synthetic/sample dataset or a data dictionary instead.
+Validation status
+The accompanying Python script documentation reports that the 10 scripts passed Python syntax compilation (`py_compile`). This confirms syntax only. It is not an end-to-end execution test and does not verify local paths, package availability, database connectivity, Power BI compatibility, browser setup, or results on a particular dataset.
+License
+No license is currently specified. Unless a license is added, others do not automatically receive permission to reuse, modify, or distribute this code. Add a suitable license before inviting public reuse.
+Author
+Add your name, GitHub profile, and contact/portfolio links here.
